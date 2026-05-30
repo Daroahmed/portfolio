@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdullahi Ahmed Thiaw · Builder · Ships products solo</title>
+    <meta name="description" content="Founder and AI-native builder. I take products from idea to live on the App Store and Google Play — solo. Builder of LIFT and VendPlug.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0b1c2f;
+            --navy-soft: #13283f;
+            --accent: #3e9bcf;
+            --accent-bright: #5fb3e6;
+            --ink: #1e2f44;
+            --muted: #5e7792;
+            --line: #e2e8f0;
+            --bg: #f6f9fc;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+        a { color: inherit; text-decoration: none; }
+        .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+        /* NAV */
+        nav { position: sticky; top: 0; z-index: 50; background: rgba(11,28,47,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+        nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        nav .brand { color: #fff; font-weight: 700; letter-spacing: -0.02em; font-size: 1.02rem; }
+        nav .brand span { color: var(--accent-bright); }
+        nav .links { display: flex; gap: 1.6rem; align-items: center; }
+        nav .links a { color: #c5d6e6; font-size: 0.88rem; font-weight: 500; transition: color 0.15s; }
+        nav .links a:hover { color: #fff; }
+        nav .links a.cta { background: var(--accent); color: #fff; padding: 0.5rem 1rem; border-radius: 30px; font-weight: 600; }
+        nav .links a.cta:hover { background: var(--accent-bright); }
+        @media (max-width: 680px) { nav .links a:not(.cta) { display: none; } }
+
+        /* HERO */
+        .hero { background: linear-gradient(160deg, var(--navy) 0%, #0e2238 55%, #102a45 100%); color: #fff; padding: 5.5rem 0 5rem; position: relative; overflow: hidden; }
+        .hero::after { content: ""; position: absolute; top: -120px; right: -120px; width: 420px; height: 420px; background: radial-gradient(circle, rgba(63,155,207,0.35), transparent 70%); filter: blur(10px); }
+        .hero .wrap { position: relative; z-index: 2; }
+        .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-bright); background: rgba(63,155,207,0.12); border: 1px solid rgba(63,155,207,0.3); padding: 0.4rem 0.9rem; border-radius: 30px; margin-bottom: 1.4rem; }
+        .hero h1 { font-size: clamp(2.1rem, 5.5vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 1.2rem; max-width: 16ch; }
+        .hero h1 .grad { background: linear-gradient(90deg, #5fb3e6, #9fd4f3); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p.lede { font-size: clamp(1.02rem, 2.2vw, 1.2rem); color: #c5d6e6; max-width: 60ch; margin-bottom: 2rem; }
+        .hero-cta { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.95rem; padding: 0.85rem 1.5rem; border-radius: 12px; transition: transform 0.15s, background 0.15s, box-shadow 0.15s; }
+        .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 10px 24px -8px rgba(63,155,207,0.6); }
+        .btn-primary:hover { background: var(--accent-bright); transform: translateY(-2px); }
+        .btn-ghost { background: rgba(255,255,255,0.07); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+        .btn-ghost:hover { background: rgba(255,255,255,0.14); transform: translateY(-2px); }
+        .hero-stats { display: flex; gap: 2.4rem; margin-top: 3rem; flex-wrap: wrap; }
+        .hero-stats .stat .num { font-size: 1.7rem; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+        .hero-stats .stat .lbl { font-size: 0.8rem; color: #93acc4; }
+
+        /* SECTION */
+        section { padding: 4.5rem 0; }
+        .sec-head { margin-bottom: 2.5rem; }
+        .sec-head .kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--accent); }
+        .sec-head h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; letter-spacing: -0.025em; color: var(--navy); margin-top: 0.5rem; }
+        .sec-head p { color: var(--muted); max-width: 60ch; margin-top: 0.6rem; font-size: 1rem; }
+
+        /* PRODUCTS */
+        .products { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+        @media (max-width: 780px) { .products { grid-template-columns: 1fr; } }
+        .product-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 1.9rem; box-shadow: 0 10px 30px -18px rgba(0,20,40,0.25); transition: transform 0.18s, box-shadow 0.18s; display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-4px); box-shadow: 0 24px 44px -20px rgba(0,20,40,0.32); }
+        .product-card .badge { align-self: flex-start; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 0.35rem 0.75rem; border-radius: 30px; margin-bottom: 1.1rem; }
+        .badge.live { background: #e6f7ee; color: #15824a; border: 1px solid #b7e6cc; }
+        .product-card h3 { font-size: 1.5rem; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+        .product-card .tag { color: var(--accent); font-weight: 600; font-size: 0.92rem; margin: 0.2rem 0 0.9rem; }
+        .product-card p { color: var(--ink); font-size: 0.94rem; margin-bottom: 1.1rem; }
+        .stack-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.4rem; }
+        .chip { font-family: 'Consolas','SF Mono',ui-monospace,monospace; font-size: 0.7rem; color: #2c5779; background: #eef4fa; border: 1px solid #d7e6f2; padding: 0.28rem 0.6rem; border-radius: 7px; }
+        .product-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; }
+        .plink { font-size: 0.85rem; font-weight: 600; padding: 0.55rem 1rem; border-radius: 10px; border: 1px solid var(--line); transition: background 0.15s, border-color 0.15s, color 0.15s; }
+        .plink.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+        .plink.primary:hover { background: var(--navy-soft); }
+        .plink:hover { border-color: var(--accent); color: var(--accent); }
+        .plink.primary:hover { color: #fff; }
+
+        /* ABOUT */
+        .about { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: start; }
+        @media (max-width: 780px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+        .about-grid p { color: var(--ink); margin-bottom: 1rem; font-size: 1rem; }
+        .about-grid p strong { color: var(--navy); }
+        .value-list { list-style: none; }
+        .value-list li { position: relative; padding-left: 1.7rem; margin-bottom: 0.9rem; font-size: 0.95rem; color: var(--ink); }
+        .value-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+        .value-list li strong { color: var(--navy); }
+
+        /* TECH */
+        .tech-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .tech-tag { background: #fff; border: 1px solid var(--line); color: var(--ink); font-size: 0.86rem; font-weight: 500; padding: 0.55rem 1rem; border-radius: 30px; transition: border-color 0.15s, transform 0.15s; }
+        .tech-tag:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+        /* TIMELINE */
+        .timeline { border-left: 2px solid var(--line); padding-left: 1.6rem; margin-left: 0.4rem; }
+        .tl-item { position: relative; padding-bottom: 1.6rem; }
+        .tl-item:last-child { padding-bottom: 0; }
+        .tl-item::before { content: ""; position: absolute; left: -1.95rem; top: 0.35rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(63,155,207,0.18); }
+        .tl-item .tl-role { font-weight: 700; color: var(--navy); font-size: 1.02rem; }
+        .tl-item .tl-meta { color: var(--muted); font-size: 0.84rem; margin: 0.1rem 0 0.4rem; }
+        .tl-item p { font-size: 0.92rem; color: var(--ink); }
+
+        /* CONTACT */
+        .contact { background: linear-gradient(160deg, var(--navy) 0%, #0e2238 100%); color: #fff; text-align: center; }
+        .contact h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 1rem; }
+        .contact p { color: #c5d6e6; max-width: 52ch; margin: 0 auto 2rem; font-size: 1.05rem; }
+        .contact-links { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
+
+        footer { background: var(--navy); color: #7e98b3; text-align: center; font-size: 0.82rem; padding: 2rem 0; border-top: 1px solid rgba(255,255,255,0.07); }
+        footer a { color: #aac4dc; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="wrap">
+            <a class="brand" href="#top">Ahmed<span>.</span>Thiaw</a>
+            <div class="links">
+                <a href="#products">Products</a>
+                <a href="#about">About</a>
+                <a href="#stack">Stack</a>
+                <a class="cta" href="#contact">Get in touch</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" id="top">
+        <div class="wrap">
+            <span class="eyebrow">Founder · AI-native builder</span>
+            <h1>I take products from idea to <span class="grad">live on the app store</span> — solo.</h1>
+            <p class="lede">I'm Abdullahi Ahmed Thiaw. In the last year I founded and single-handedly built and shipped two products — design, full-stack code, payments, deployment, and go-to-market. Before that, five years building GovTech systems that move real money at scale.</p>
+            <div class="hero-cta">
+                <a class="btn btn-primary" href="#products">See what I've shipped →</a>
+                <a class="btn btn-ghost" href="#contact">Work with me</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><div class="num">2</div><div class="lbl">products live on iOS &amp; Android</div></div>
+                <div class="stat"><div class="num">100%</div><div class="lbl">built solo, end to end</div></div>
+                <div class="stat"><div class="num">5 yrs</div><div class="lbl">product &amp; payments at scale</div></div>
+            </div>
+        </div>
+    </header>
+
+    <section id="products">
+        <div class="wrap">
+            <div class="sec-head">
+                <span class="kicker">Featured work</span>
+                <h2>Two products, built and shipped solo</h2>
+                <p>Both are live on the App Store and Google Play. I owned every layer — product, mobile, backend, payments, infra, and the go-to-market.</p>
+            </div>
+
+            <div class="products">
+                <div class="product-card">
+                    <span class="badge live">● Live · onboarding</span>
+                    <h3>LIFT</h3>
+                    <div class="tag">Intercity mobility platform</div>
+                    <p>A zero-to-one mobility marketplace for scheduled and on-demand intercity trips, connecting riders, private drivers, and transport parks. I designed the multi-sided journeys — booking, driver KYC, operator verification, payouts, disputes — and built and deployed the whole thing.</p>
+                    <div class="stack-row">
+                        <span class="chip">React Native (Expo)</span>
+                        <span class="chip">React</span>
+                        <span class="chip">Express</span>
+                        <span class="chip">PostgreSQL</span>
+                        <span class="chip">Redis</span>
+                        <span class="chip">Paystack</span>
+                        <span class="chip">Dojah</span>
+                        <span class="chip">Termii</span>
+                    </div>
+                    <div class="product-links">
+                        <a class="plink primary" href="https://getlift.ng" target="_blank" rel="noopener">Visit getlift.ng →</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <span class="badge live">● Live · onboarding</span>
+                    <h3>VendPlug</h3>
+                    <div class="tag">Real-time local marketplace</div>
+                    <p>A zero-to-one real-time marketplace connecting buyers with local vendors through agents, with escrow and delivery. Solo build across mobile, backend, and admin — real-time orders, in-app wallet, vendor catalog, and buyer-agent messaging.</p>
+                    <div class="stack-row">
+                        <span class="chip">Node / Express</span>
+                        <span class="chip">MongoDB</span>
+                        <span class="chip">Paystack</span>
+                        <span class="chip">Cloudinary</span>
+                        <span class="chip">Resend</span>
+                        <span class="chip">DigitalOcean</span>
+                    </div>
+                    <div class="product-links">
+                        <a class="plink primary" href="https://venplug.com.ng" target="_blank" rel="noopener">Visit venplug.com.ng →</a>
+                        <a class="plink" href="https://apps.apple.com/ng/app/vendplug/id6760162951" target="_blank" rel="noopener">App Store</a>
+                        <a class="plink" href="https://play.google.com/store/apps/details?id=com.vendplug.app" target="_blank" rel="noopener">Google Play</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="wrap">
+            <div class="about-grid">
+                <div>
+                    <div class="sec-head" style="margin-bottom:1.6rem;">
+                        <span class="kicker">About</span>
+                        <h2>A builder who ships, not just plans</h2>
+                    </div>
+                    <p>I'm a generalist who turns ideas into working software fast. I don't wait for a perfect spec — I build, launch, learn, and iterate. I'm <strong>AI-native</strong>: Cursor is part of my daily workflow, which is how one person moves at the pace of a small team.</p>
+                    <p>Before founding, I spent five years in regulated GovTech at Dreamlabs Nigeria, where I learned to ship systems that handle real money and real users: digital taxation onboarding <strong>33,000+ businesses</strong>, automating revenue systems for a <strong>200%+ increase</strong>, and integrating <strong>ten banks</strong> with a government payment gateway in nine weeks.</p>
+                    <p>I'm looking for early-stage, high-ownership roles — founding engineer, founding product, or builder-operator seats — where shipping is the job.</p>
+                </div>
+                <div>
+                    <div class="sec-head" style="margin-bottom:1.2rem;">
+                        <span class="kicker">What I bring</span>
+                    </div>
+                    <ul class="value-list">
+                        <li><strong>I ship.</strong> Two products built solo and live on both app stores.</li>
+                        <li><strong>Full-stack range.</strong> Mobile, backend, payments, infra, and admin tooling.</li>
+                        <li><strong>AI-native speed.</strong> I build with Cursor every day.</li>
+                        <li><strong>Comfortable with money.</strong> Payments, escrow, wallets, and KYC in production.</li>
+                        <li><strong>Operator instincts.</strong> Product, GTM, onboarding, and ops — whatever it takes.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stack">
+        <div class="wrap">
+            <div class="sec-head">
+                <span class="kicker">Toolkit</span>
+                <h2>Tech I build with</h2>
+            </div>
+            <div class="tech-tags">
+                <span class="tech-tag">React Native (Expo)</span>
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">Node / Express</span>
+                <span class="tech-tag">PostgreSQL</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">Redis</span>
+                <span class="tech-tag">REST APIs</span>
+                <span class="tech-tag">Paystack</span>
+                <span class="tech-tag">Dojah</span>
+                <span class="tech-tag">Termii</span>
+                <span class="tech-tag">Cloudinary</span>
+                <span class="tech-tag">Cloudflare R2</span>
+                <span class="tech-tag">DigitalOcean</span>
+                <span class="tech-tag">Cursor (AI-assisted)</span>
+            </div>
+
+            <div class="sec-head" style="margin: 3.5rem 0 2rem;">
+                <span class="kicker">Track record</span>
+                <h2>Where I've been</h2>
+            </div>
+            <div class="timeline">
+                <div class="tl-item">
+                    <div class="tl-role">Founder &amp; Builder — LIFT</div>
+                    <div class="tl-meta">Feb 2026 – Present · Intercity mobility platform</div>
+                    <p>Founded, built, and launched a multi-sided mobility marketplace; now onboarding transport parks for the first live rides.</p>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-role">Founder &amp; Builder — VendPlug</div>
+                    <div class="tl-meta">Jun 2025 – Present · Real-time local marketplace</div>
+                    <p>Built a real-time marketplace with escrow solo; now onboarding the first vendors and running go-to-market.</p>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-role">Senior Product Manager — Dreamlabs Nigeria</div>
+                    <div class="tl-meta">2023 – 2025 · Kebbi</div>
+                    <p>Led revenue-system expansion to a new state; automated tertiary-institution systems for 200%+ revenue growth.</p>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-role">Product Manager — Dreamlabs Nigeria</div>
+                    <div class="tl-meta">2021 – 2023 · Bauchi</div>
+                    <p>Rolled out informal-sector digital taxation; registered 33,000+ businesses, +40% collection and transparency.</p>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-role">Associate PM &amp; Technical Support — Dreamlabs Nigeria</div>
+                    <div class="tl-meta">2020 – 2021</div>
+                    <p>Integrated 10 commercial banks with a government payment gateway in nine weeks; trained 50+ agents and staff.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="wrap">
+            <h2>Let's build something</h2>
+            <p>I'm open to founding engineer, founding product, and builder-operator roles at early-stage startups. If you want someone who ships, let's talk.</p>
+            <div class="contact-links">
+                <a class="btn btn-primary" href="mailto:dreamahmmedo@gmail.com">📧 dreamahmmedo@gmail.com</a>
+                <a class="btn btn-ghost" href="tel:+2348038861283">📞 +234 803 886 1283</a>
+                <a class="btn btn-ghost" href="https://linkedin.com/in/ahmed-thiaw" target="_blank" rel="noopener">🔗 LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap">
+            © 2026 Abdullahi Ahmed Thiaw · Built AI-assisted with Cursor · <a href="#top">Back to top</a>
+        </div>
+    </footer>
+</body>
+</html>
